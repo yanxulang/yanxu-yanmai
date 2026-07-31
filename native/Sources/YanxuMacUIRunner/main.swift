@@ -10,7 +10,7 @@ struct YanxuMacUIRunner {
         }
         if arguments.count >= 2, arguments[0] == "--detach-json" {
             let file = FileManager.default.temporaryDirectory
-                .appendingPathComponent("yanxu-macos-ui-\(UUID().uuidString).json")
+                .appendingPathComponent("yanmai-\(UUID().uuidString).json")
             try Data(arguments[1].utf8).write(to: file, options: [.atomic])
             let process = Process()
             process.executableURL = URL(fileURLWithPath: CommandLine.arguments[0])
@@ -36,7 +36,7 @@ struct YanxuMacUIRunner {
             }
             let data = try readInput()
             guard !data.isEmpty else {
-                fputs("yanxu-macos-ui-runner: 需要应用 JSON，可传文件路径或从标准输入读取。\n", stderr)
+                fputs("yanmai-runner: 需要应用 JSON，可传文件路径或从标准输入读取。\n", stderr)
                 exit(64)
             }
             let host = YanxuMacUIAppHost()
@@ -44,7 +44,7 @@ struct YanxuMacUIRunner {
                 NSLog("YanxuMacUI event %@ %@", name, payload)
             }
         } catch {
-            fputs("yanxu-macos-ui-runner: \(error)\n", stderr)
+            fputs("yanmai-runner: \(error)\n", stderr)
             exit(1)
         }
     }

@@ -4,3 +4,5 @@
 DerivedData/
 *.xcuserdata/
 *.dSYM/
+.DS_Store
+native/.build/

@@ -8,6 +8,7 @@ let package = Package(
     ],
     products: [
         .library(name: "YanxuMacUIHost", type: .dynamic, targets: ["YanxuMacUIHost"]),
+        .executable(name: "yanmai-runner", targets: ["YanxuMacUIRunner"]),
         .executable(name: "yanxu-macos-ui-runner", targets: ["YanxuMacUIRunner"])
     ],
     targets: [

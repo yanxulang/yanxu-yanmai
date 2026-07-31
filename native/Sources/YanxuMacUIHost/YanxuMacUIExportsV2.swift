@@ -1,7 +1,7 @@
 import Foundation
 
 enum YanxuMacUIExportsV2 {
-    private static let moduleName = copyCStringBytes("yanxu-macos-ui")
+    private static let moduleName = copyCStringBytes(YanmaiProtocol.nativeModule)
     private static let runName = copyCStringBytes("run")
     private static let updateName = copyCStringBytes("update")
     private static let patchName = copyCStringBytes("patch")

@@ -60,6 +60,16 @@ final class YanxuMacUIHostTests: XCTestCase {
         pumpCount = 0
     }
 
+    func testYanmaiIdentityIsIndependentFromStableWireSchemas() {
+        XCTAssertEqual(YanmaiProtocol.nativeModule, "yanxu-yanmai")
+        XCTAssertEqual(YanmaiProtocol.currentApplicationSchema, "dev.yanxu.mac-ui.v2")
+        XCTAssertEqual(YanmaiProtocol.legacyApplicationSchema, "dev.yanxu.mac-ui.v1")
+        XCTAssertEqual(YanmaiProtocol.statePatchSchema, "dev.yanxu.mac-ui.state.v1")
+        XCTAssertTrue(YanmaiProtocol.supports(applicationSchema: YanmaiProtocol.currentApplicationSchema))
+        XCTAssertTrue(YanmaiProtocol.supports(applicationSchema: YanmaiProtocol.legacyApplicationSchema))
+        XCTAssertFalse(YanmaiProtocol.supports(applicationSchema: "dev.yanmai.ui.v1"))
+    }
+
     func testCallbackPostsTypedEventAndPumpsOwnerThread() {
         var host = YanxuNativeHostV2(
             abiVersion: yanxuNativeABIVersionV2,

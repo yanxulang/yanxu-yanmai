@@ -1,0 +1,40 @@
+lock_version = 2
+manifest_checksum = "84c6a2e6e59afc351f2d1860416c3d388fea471e557aa10b9ef382a6d94d4f8a"
+target = "aarch64-apple-darwin"
+generator = "1.1.17"
+
+[root_dependencies]
+"言麦" = "yanxu-yanmai@1.0.0#e526f172db95-958baa041f323c73"
+
+[root_dev_dependencies]
+
+[[package]]
+id = "yanxu-yanmai@1.0.0#e526f172db95-958baa041f323c73"
+name = "yanxu-yanmai"
+version = "1.0.0"
+source = "path:../.."
+checksum = "958baa041f323c731e5e91223301b4adfd940a700482006408b559c60d2cc72c"
+entry = "src/言序麦金塔界面.yx"
+target = "aarch64-apple-darwin"
+minimum_yanxu = ">=1.1.14"
+
+[package.dependencies]
+
+[package.exports]
+"修饰器" = "src/修饰器.yx"
+"动作" = "src/动作.yx"
+"协议" = "src/协议.yx"
+"应用" = "src/应用模型.yx"
+"状态" = "src/状态.yx"
+"视图" = "src/视图.yx"
+"言麦" = "src/言麦.yx"
+"请求" = "src/请求.yx"
+"运行时" = "src/运行时.yx"
+"默认" = "src/言序麦金塔界面.yx"
+
+[package.native]
+abi = 2
+target = "aarch64-apple-darwin"
+path = "native/aarch64-apple-darwin/libYanmaiHost.dylib"
+checksum = "a8ff5499a02362f4a6c0ccf8aa4a34c3bbb9bf40e3cf6825732734d2db96ef8e"
+size = 1102952

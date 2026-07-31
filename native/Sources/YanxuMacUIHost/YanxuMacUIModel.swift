@@ -162,13 +162,13 @@ public struct YanxuMacUIView: Decodable, Identifiable {
 
 extension YanxuMacUIApplication {
     func validate() throws {
-        guard schema == "dev.yanxu.mac-ui.v1" || schema == "dev.yanxu.mac-ui.v2" else {
+        guard YanmaiProtocol.supports(applicationSchema: schema) else {
             throw YanxuMacUIHostError.invalidSchema(schema)
         }
         guard !windows.isEmpty || !(menuBarItems ?? []).isEmpty || !(documents ?? []).isEmpty else {
             throw YanxuMacUIHostError.noPresentationAnchor
         }
-        if schema == "dev.yanxu.mac-ui.v1" { return }
+        if schema == YanmaiProtocol.legacyApplicationSchema { return }
         guard let revision, revision >= 0 else { throw YanxuMacUIHostError.invalidRevision }
 
         var states: [String: YanxuMacUIState] = [:]

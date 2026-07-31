@@ -1,16 +1,16 @@
 # 入门
 
-`yanxu-macos-ui` 的核心思路很简单：用言序写出应用的骨架，用事件名连接业务逻辑，用原生宿主把它呈现为麦金塔应用。
+言麦的核心思路很简单：用言序对象表达应用，用稳定动作连接业务逻辑，用原生宿主把它呈现为 SwiftUI 麦金塔应用。
 
 应用作者只写言序。SwiftUI 和 AppKit 位于包内原生宿主层，负责呈现窗口、控件和系统交互，不要求业务项目包含 Swift 源码。
 
 ## 安装
 
 ```sh
-yanbao add macos-ui
+yanbao add yanmai --package yanxu-yanmai --git https://github.com/yanxulang/yanxu-yanmai.git --rev v1.0.0 --version '^1'
 ```
 
-`macos-ui` 会解析到 `yanxulang/yanxu-macos-ui`。需要固定版本时可追加版本约束，例如 `--version '^0.5'`。
+显式给出真实包名与 Git 地址，可以在不同言包版本中得到一致解析结果。若希望旧源码继续使用 `包:macos-ui`，把命令中的依赖别名 `yanmai` 换成 `macos-ui` 即可。
 
 或者在本仓库中直接引用源码：
 
@@ -62,7 +62,7 @@ yanbao add macos-ui
 
 ## 创建菜单栏图标
 
-0.6 支持纯菜单栏应用。`菜单栏项目` 使用 SF Symbol 作为图标，点击后显示可包含任意已支持控件的 SwiftUI 弹出层：
+言麦支持纯菜单栏应用。`菜单栏项目` 使用 SF Symbol 作为图标，点击后显示可包含任意已支持控件的 SwiftUI 弹出层：
 
 ```yanxu
 定 内容 为 界面.垂直（【

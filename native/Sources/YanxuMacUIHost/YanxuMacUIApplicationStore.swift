@@ -14,7 +14,7 @@ final class YanxuMacUIApplicationStore: ObservableObject {
     }
 
     func update(application: YanxuMacUIApplication) {
-        if application.schema == "dev.yanxu.mac-ui.v2" {
+        if application.schema == YanmaiProtocol.currentApplicationSchema {
             stateValues = Dictionary(uniqueKeysWithValues: (application.state ?? []).map { ($0.id, $0.value) })
             self.application = application
             return

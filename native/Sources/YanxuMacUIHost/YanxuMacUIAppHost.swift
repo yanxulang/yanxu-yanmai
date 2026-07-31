@@ -98,7 +98,7 @@ public final class YanxuMacUIAppHost: NSObject, NSApplicationDelegate, NSWindowD
 
     public func patch(from jsonData: Data) throws {
         let decoded = try JSONDecoder().decode(YanxuMacUIStatePatch.self, from: jsonData)
-        guard decoded.schema == "dev.yanxu.mac-ui.state.v1" else {
+        guard decoded.schema == YanmaiProtocol.statePatchSchema else {
             throw YanxuMacUIHostError.invalidSchema(decoded.schema)
         }
         guard decoded.revision >= 0 else { throw YanxuMacUIHostError.invalidRevision }

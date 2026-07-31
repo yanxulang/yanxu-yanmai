@@ -2,36 +2,32 @@
 
 > 用言序写业务，用 SwiftUI 呈现。真正原生的 macOS 应用框架。
 
-[![Version](https://img.shields.io/badge/version-1.0.0-7c3aed)](https://github.com/yanxulang/yanxu-yanmai/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/github/v/release/yanxulang/yanxu-yanmai?color=b53a2c&label=release)](https://github.com/yanxulang/yanxu-yanmai/releases)
 [![macOS](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://yanmai.yanxu.dev)
 [![SwiftUI](https://img.shields.io/badge/SwiftUI-native-0ea5e9)](https://developer.apple.com/xcode/swiftui/)
 [![License](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
 
-言麦把言序对象图交给 SwiftUI 渲染，并通过 AppKit 管理窗口、菜单、工具栏、菜单栏项目、设置和文档。状态与 Binding 通过带 revision 的补丁双向同步；按钮、输入、系统请求和生命周期事件会回到言序业务对象。它不是 WebView，也不要求应用项目编写 Swift。
+[言序](https://yanxu.dev) 是一门以中文表达程序结构的面向对象语言。言麦把言序对象图交给 SwiftUI 渲染，并通过 AppKit 管理窗口、菜单、工具栏、菜单栏项目、设置和文档。状态与 Binding 通过带 revision 的补丁双向同步；按钮、输入、系统请求和生命周期事件会回到言序业务对象。它不是 WebView，也不要求应用项目编写 Swift。
 
 - 官网：[yanmai.yanxu.dev](https://yanmai.yanxu.dev)
-- 当前版本：`1.0.0`
+- 在线文档：[yanmai.yanxu.dev/docs.html](https://yanmai.yanxu.dev/docs.html)
+- 稳定版本：[查看 Releases](https://github.com/yanxulang/yanxu-yanmai/releases)
 - 运行环境：macOS 13+、Apple Silicon、言序 1.1.14+
-- 旧项目：[`yanxu-macos-ui`](https://github.com/yanxulang/yanxu-macos-ui) 继续保留，不会因言麦发布失效
 
 ## 为什么是言麦
 
 - **完整事件闭环**：SwiftUI 事件进入言序，业务对象更新状态，原生界面自动收到增量补丁。
 - **真正的对象模型**：应用、场景、视图、状态、动作、请求和运行会话各自拥有明确职责；JSON 只是内部传输格式。
 - **原生 macOS 能力**：多窗口、原生菜单和快捷键、工具栏、设置、菜单栏 Popover、多文档、文件面板、钥匙串与定时器。
-- **渐进式 API**：默认入口保留 0.8.8 的全部工厂函数；1.0 同时提供按领域命名的模块导出，适合大型项目。
+- **渐进式 API**：默认入口保留既有工厂函数，同时提供按领域命名的模块导出，适合大型项目。
 - **稳定协议**：继续接受 `dev.yanxu.mac-ui.v1/v2`，保持历史快照、事件名和 ABI v2 消息语义。
 
 ## 安装
 
-当前可直接从 GitHub 锁定 1.0：
+安装当前稳定版本：
 
 ```bash
-yanbao add yanmai \
-  --package yanxu-yanmai \
-  --git https://github.com/yanxulang/yanxu-yanmai.git \
-  --rev v1.0.0 \
-  --version '^1'
+yanbao add yanmai
 ```
 
 顶层应用需要允许原生扩展：
@@ -154,7 +150,7 @@ SwiftUI renderer + AppKit host
 
 ## 从 yanxu-macos-ui 迁移
 
-旧仓库和旧包保持可用。迁移到言麦时，公开类、工厂函数、schema、动作名和回调载荷均保持一致；需要改变的是依赖源与包别名。详见 [1.0 迁移指南](MIGRATION.md)。
+迁移到言麦时，公开类、工厂函数、schema、动作名和回调载荷均保持一致；需要改变的是依赖源与包别名。详见 [迁移指南](MIGRATION.md)。
 
 ## 开发
 

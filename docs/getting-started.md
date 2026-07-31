@@ -7,10 +7,10 @@
 ## 安装
 
 ```sh
-yanbao add yanmai --package yanxu-yanmai --git https://github.com/yanxulang/yanxu-yanmai.git --rev v1.0.0 --version '^1'
+yanbao add yanmai
 ```
 
-显式给出真实包名与 Git 地址，可以在不同言包版本中得到一致解析结果。若希望旧源码继续使用 `包:macos-ui`，把命令中的依赖别名 `yanmai` 换成 `macos-ui` 即可。
+言包会解析到 `yanxulang/yanxu-yanmai`。需要锁定特定版本或保留旧的 `macos-ui` 依赖别名时，参见迁移指南。
 
 或者在本仓库中直接引用源码：
 

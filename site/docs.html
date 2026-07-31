@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>言麦文档 — 用言序构建原生 macOS 应用</title>
+  <meta name="description" content="言麦完整文档：安装、对象模型、视图、状态与事件、窗口、菜单栏、多文档、系统服务、架构和兼容策略。">
+  <meta name="theme-color" content="#f6f2ea">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs.css">
+  <link rel="stylesheet" href="docs-mobile.css">
+</head>
+<body>
+  <a class="skip" href="#docs-main">跳到文档正文</a>
+  <header class="docs-nav">
+    <a class="docs-brand" href="index.html"><strong>言麦</strong><small>YANMAI</small></a>
+    <nav aria-label="文档导航"><a href="index.html">首页</a><a class="active" href="docs.html">文档</a><a href="https://yanxu.dev">言序语言</a><a href="https://github.com/yanxulang/yanxu-yanmai">GitHub</a></nav>
+  </header>
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="章节目录">
+      <p>开始</p><a href="#overview">认识言麦</a><a href="#requirements">环境与安装</a><a href="#first-app">第一个应用</a>
+      <p>核心模型</p><a href="#objects">对象模型</a><a href="#views">视图与布局</a><a href="#state">状态与事件</a><a href="#scenes">应用与场景</a>
+      <p>macOS</p><a href="#menubar">菜单栏应用</a><a href="#system">系统能力</a>
+      <p>工程</p><a href="#architecture">架构边界</a><a href="#compatibility">兼容策略</a><a href="#validation">验证与发布</a><a href="#reference">参考入口</a>
+    </aside>
+    <main class="docs-main" id="docs-main">
+      <header class="docs-hero" id="overview">
+        <p class="kicker">YANMAI DOCUMENTATION</p>
+        <h1>用言序，写出真正的<br><em>麦金塔应用。</em></h1>
+        <p class="lead"><a href="https://yanxu.dev">言序</a>是一门以中文表达程序结构的面向对象语言。言麦是它的原生 macOS GUI 框架：言序对象负责业务与界面语义，SwiftUI 负责渲染，AppKit 负责窗口和系统集成。</p>
+        <div class="definition-grid"><article><b>不是 WebView</b><span>每个控件都由 SwiftUI 原生渲染。</span></article><article><b>不是静态描述器</b><span>事件回到言序，状态增量更新界面。</span></article><article><b>不是 Swift 包装语法</b><span>应用逻辑仍由言序对象组织。</span></article></div>
+      </header>
+      <section id="requirements">
+        <p class="section-tag">01 · 开始</p><h2>环境与安装</h2>
+        <p>言麦面向 macOS 13 及以上系统，当前原生制品支持 Apple Silicon。项目需要言序 1.1.14 或更新版本，并显式允许原生扩展。</p>
+        <div class="requirements"><span>macOS 13+</span><span>Apple Silicon</span><span>言序 1.1.14+</span><span>SwiftUI 原生宿主</span></div>
+        <h3>安装依赖</h3><pre><code>yanbao add yanmai</code><button data-copy>复制</button></pre>
+        <h3>允许原生扩展</h3><pre><code>[权限]
+原生扩展 = true</code><button data-copy>复制</button></pre>
+        <div class="note"><b>为什么需要权限？</b><p>言麦会加载经过校验的本机动态库，以建立言序虚拟机与 SwiftUI 宿主之间的持久回调。权限必须由顶层应用声明，依赖包不能替应用自行扩大能力。</p></div>
+      </section>
+      <section id="first-app">
+        <p class="section-tag">02 · 第一个应用</p><h2>从对象开始，而不是从 JSON 开始</h2>
+        <p>应用代码只接触视图、动作、状态、窗口和应用对象。JSON 是运行时内部的传输格式，不应成为业务模型。</p>
+        <pre class="code-large"><code>引「包:yanmai」为 言麦；
+
+定 开始动作 为 言麦.动作（「app.start」）；
+定 内容 为 言麦.垂直（【
+    言麦.标题（「你好，言麦」），
+    言麦.文本（「这是一扇真正的原生窗口。」），
+    言麦.按钮（「开始创造」，开始动作）
+】）.设间距（16）.内边距（28）；
+
+定 程序 为 言麦.应用（「我的应用」）
+    .添窗口（言麦.窗口（「我的应用」，内容））
+    .当事件（法（事件）则
+        若 事件.名称 等于 开始动作.名称 则
+            言 「点击已经回到言序」；
+        终
+    终）；
+
+言麦.运行（程序）；</code><button data-copy>复制</button></pre>
+        <p class="caption">包名和动作名使用简短的 ASCII 标识，是工具链与稳定协议的一部分；变量、类型、方法和业务结构仍使用言序的中文表达。</p>
+      </section>
+      <section id="objects">
+        <p class="section-tag">03 · 核心模型</p><h2>面向对象的职责边界</h2>
+        <p>言麦不是一袋工厂函数。它把 GUI 拆成职责明确、可以组合并拥有自身行为的领域对象。</p>
+        <div class="object-grid"><article><i>应</i><div><b>应用</b><span>拥有场景、状态、菜单与事件处理器。</span></div></article><article><i>景</i><div><b>场景</b><span>窗口、设置、菜单栏项目和文档场景。</span></div></article><article><i>视</i><div><b>视图</b><span>描述语义、子视图、修饰和绑定。</span></div></article><article><i>态</i><div><b>状态</b><span>拥有值、类型、修订号与绑定身份。</span></div></article><article><i>作</i><div><b>动作</b><span>为用户意图提供稳定名称。</span></div></article><article><i>行</i><div><b>运行会话</b><span>管理回调、补丁、请求与生命周期。</span></div></article></div>
+        <p>默认的 <code>言麦</code> 入口是稳定门面。大型项目也可以分别导入应用、视图、状态、动作和运行时模块；类型身份不会因为入口不同而被复制。</p>
+      </section>
+      <section id="views">
+        <p class="section-tag">04 · 视图</p><h2>原生视图与布局</h2>
+        <p>视图对象描述意图，宿主把它映射为 SwiftUI。组合方式遵循言序对象模型，而不是把 Swift 语法搬进中文源码。</p>
+        <div class="table-wrap"><table><thead><tr><th>类别</th><th>可用能力</th><th>适用场景</th></tr></thead><tbody><tr><td>内容</td><td>文本、标题、标签、系统图片、链接</td><td>说明、状态、品牌与跳转</td></tr><tr><td>输入</td><td>文本、安全输入、多行文本、开关、选择器、滑块、步进器、日期、颜色</td><td>表单与偏好设置</td></tr><tr><td>布局</td><td>水平、垂直、滚动、分组、分栏、标签页、导航栈</td><td>从轻量面板到三栏桌面应用</td></tr><tr><td>集合</td><td>列表、表格、树形大纲、搜索</td><td>项目、文档与数据浏览</td></tr><tr><td>呈现</td><td>工作表、浮出、警告、文件面板</td><td>临时任务与系统工作流</td></tr></tbody></table></div>
+        <h3>组合示例</h3><pre><code>定 详情 为 言麦.垂直（【
+    言麦.标题（「构建设置」），
+    构建表单，
+    言麦.分隔线（），
+    最近输出
+】）.设间距（12）.内边距（16）；
+
+定 根视图 为 言麦.分栏（项目列表，任务列表，详情）；</code><button data-copy>复制</button></pre>
+      </section>
+      <section id="state">
+        <p class="section-tag">05 · 状态与事件</p><h2>完整闭环，而非单向截图</h2>
+        <p>一次点击会通过持久 ABI v2 回调进入言序；输入控件会先回写 Binding，再发出类型化事件。言序更新状态后，运行时只提交带修订号的增量补丁。</p>
+        <div class="flow" aria-label="状态与事件流程"><span>用户操作</span><b>→</b><span>原生回写</span><b>→</b><span>言序事件</span><b>→</b><span>业务对象</span><b>→</b><span>增量补丁</span></div>
+        <pre><code>定 次数 为 言麦.数值状态（「counter.value」，0）；
+定 增加 为 言麦.动作（「counter.increment」）；
+
+定 程序 为 言麦.应用（「计数器」）
+    .添状态（次数）
+    .当事件（法（事件）则
+        若 事件.名称 等于 增加.名称 则
+            次数.增加（1）；
+        终
+    终）；</code><button data-copy>复制</button></pre>
+        <div class="note"><b>修订号的作用</b><p>每份快照和补丁都有 revision。宿主只接受连续更新，避免过期异步结果覆盖较新的界面状态。</p></div>
+      </section>
+      <section id="scenes">
+        <p class="section-tag">06 · 应用与场景</p><h2>一款应用，不止一个窗口</h2>
+        <p>应用对象统一管理普通窗口、设置场景、文档场景、菜单栏项目、原生菜单与激活策略。窗口可以配置尺寸、最小尺寸、恢复标识、默认命令和工具栏。</p>
+        <div class="feature-list"><article><b>窗口</b><span>多窗口、聚焦、关闭、恢复、工具栏与快捷命令。</span></article><article><b>设置</b><span>标准设置窗口，沿用同一套视图和绑定。</span></article><article><b>文档</b><span>打开、保存、导入、导出与内容/路径绑定。</span></article><article><b>菜单</b><span>原生菜单、编辑命令、快捷键和启用状态。</span></article></div>
+      </section>
+      <section id="menubar">
+        <p class="section-tag">07 · 菜单栏</p><h2>菜单栏是一等场景</h2>
+        <p>菜单栏项目由 <code>NSStatusItem</code> 承载，点击后显示原生 <code>NSPopover</code>。浮出窗口内可以使用表单、滚动、按钮、状态绑定和其他已支持视图。</p>
+        <div class="media-card"><img src="assets/menubar.png" alt="言麦菜单栏工具真实运行截图"><div><b>真实运行结果</b><span>搜索、开关、滑块、选择器与退出动作都在原生浮出窗口中。</span></div></div>
+        <pre><code>定 应用 为 言麦.应用（「菜单栏工具」）
+    .设程序坞图标（假）
+    .添状态（启用状态）
+    .添菜单栏项目（状态项目）
+    .当事件（处理事件）；</code><button data-copy>复制</button></pre>
+      </section>
+      <section id="system">
+        <p class="section-tag">08 · 系统能力</p><h2>让应用参与 macOS</h2>
+        <p>言麦的请求对象把系统副作用与视图描述分开。业务对象发起请求，宿主执行 AppKit 或系统服务，并把结构化结果作为事件返回。</p>
+        <div class="system-grid"><span>打开与保存面板</span><span>文件导入与导出</span><span>钥匙串读写</span><span>重复定时器</span><span>打开设置</span><span>窗口控制</span><span>应用激活</span><span>退出应用</span></div>
+        <p>文件面板、钥匙串和计时器都不会要求应用项目编写 Swift；同时，它们不会被伪装成视图属性，便于测试和审计。</p>
+      </section>
+      <section id="architecture">
+        <p class="section-tag">09 · 架构</p><h2>漂亮在表面，稳定在边界</h2>
+        <div class="architecture-stack"><article><i>言</i><div><b>言序领域对象</b><span>应用 · 场景 · 视图 · 状态 · 动作 · 请求</span></div></article><b>快照 / 补丁 / 请求</b><article><i>↔</i><div><b>稳定协议与 ABI v2</b><span>持久回调 · 类型化载荷 · 修订控制</span></div></article><b>原生渲染与系统事件</b><article><i>◆</i><div><b>SwiftUI + AppKit 宿主</b><span>窗口 · 菜单 · 文档 · 菜单栏 · 系统服务</span></div></article></div>
+        <p>兼容代码只存在于协议入口。言序领域对象不需要知道历史 schema，也不直接管理线程、窗口句柄或 SwiftUI 生命周期。</p>
+      </section>
+      <section id="compatibility">
+        <p class="section-tag">10 · 兼容</p><h2>演进能力，不随意破坏应用</h2>
+        <p>言麦继续接受既有公共 API、动作载荷以及 <code>dev.yanxu.mac-ui.v1/v2</code> 协议。协议名是稳定线格式，不是面向用户的品牌名称。</p>
+        <ul class="check-list"><li>默认入口保留既有工厂函数。</li><li>领域模块提供更清楚的 OOP 结构，但不复制类型身份。</li><li>旧快照、事件名和 ABI v2 消息语义继续有效。</li><li>新能力优先通过可选字段、对象方法和新请求扩展。</li></ul>
+      </section>
+      <section id="validation">
+        <p class="section-tag">11 · 工程质量</p><h2>验证、测试与发布</h2>
+        <p>仓库同时验证言序源码、虚拟机行为、Swift 原生宿主、原生包锁和网站。新增控件至少需要 schema、模型、渲染、事件或绑定路径及回归测试共同覆盖。</p>
+        <pre><code>yanxu 字节 tests/工具链.yx
+yanxu 字节 tests/言麦入口.yx
+swift test --package-path native</code><button data-copy>复制</button></pre>
+        <div class="note"><b>发布制品</b><p>原生动态库按平台记录大小和 SHA-256，言包锁文件固定解析结果。runner 只用于维护、冒烟测试和截图，不参与普通应用运行。</p></div>
+      </section>
+      <section id="reference">
+        <p class="section-tag">12 · 继续阅读</p><h2>参考入口</h2>
+        <div class="reference-grid"><a href="https://github.com/yanxulang/yanxu-yanmai/blob/main/docs/api.md"><b>API 参考</b><span>完整对象、方法与参数签名 →</span></a><a href="https://github.com/yanxulang/yanxu-yanmai/blob/main/docs/architecture.md"><b>架构说明</b><span>协议、运行时与线程边界 →</span></a><a href="https://github.com/yanxulang/yanxu-yanmai/blob/main/docs/mature-apps.md"><b>成熟应用模式</b><span>大型项目组织方式 →</span></a><a href="https://github.com/yanxulang/yanxu-yanmai/blob/main/docs/swiftui-roadmap.md"><b>能力路线</b><span>SwiftUI 覆盖与后续方向 →</span></a><a href="https://yanxu.dev"><b>言序语言</b><span>语法、对象系统与工具链 →</span></a><a href="https://github.com/yanxulang/yanxu-yanmai/tree/main/examples"><b>真实示例</b><span>展示台、工作台、发布器与菜单栏 →</span></a></div>
+      </section>
+    </main>
+  </div>
+  <footer class="docs-footer"><span>言麦 Yanmai · 用言序构建原生 macOS 应用</span><a href="index.html">返回首页 ↑</a></footer>
+  <div class="toast" role="status" aria-live="polite">已复制</div>
+  <script src="docs.js"></script>
+</body>
+</html>

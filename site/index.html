@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>言麦 Yanmai — 用言序，写出真正的 macOS 应用</title>
   <meta name="description" content="言麦是言序的原生 macOS GUI 框架。用面向对象的言序代码构建 SwiftUI 窗口、菜单栏应用、多文档体验与完整事件闭环。">
-  <meta name="theme-color" content="#09070f">
+  <meta name="theme-color" content="#f5f1e9">
   <meta property="og:type" content="website">
   <meta property="og:title" content="言麦 Yanmai — 言序与 SwiftUI，终于合拍">
   <meta property="og:description" content="不是 WebView，不是静态描述器。用言序构建真正的原生 macOS 应用。">
@@ -14,8 +14,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="refined.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
@@ -25,11 +26,10 @@
   <header class="nav-wrap">
     <nav class="nav" aria-label="主导航">
       <a class="brand" href="#top" aria-label="言麦首页">
-        <span class="brand-mark" aria-hidden="true"><b>Y</b></span>
-        <span><strong>言麦</strong><small>YANMAI</small></span>
+        <span class="wordmark"><strong>言麦</strong><small>YANMAI</small></span>
       </a>
       <div class="nav-links">
-        <a href="#power">能力</a><a href="#code">代码</a><a href="#showcase">作品</a><a href="#architecture">架构</a>
+        <a href="#power">能力</a><a href="#code">代码</a><a href="#showcase">作品</a><a href="docs.html">文档</a>
       </div>
       <a class="nav-github" href="https://github.com/yanxulang/yanxu-yanmai" target="_blank" rel="noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C14.8 4.7 15.9 5 15.9 5c.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></svg>
@@ -41,46 +41,29 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-copy reveal">
-        <a class="version-pill" href="https://github.com/yanxulang/yanxu-yanmai/releases/tag/v1.0.0">
-          <span></span> 言麦 1.0 已发布 <b>→</b>
+        <a class="version-pill" href="https://github.com/yanxulang/yanxu-yanmai/releases">
+          <span></span> 言序语言 × 原生麦金塔 <b>→</b>
         </a>
         <h1>言序与 SwiftUI，<br><em>终于合拍。</em></h1>
-        <p class="hero-lead">用你熟悉的言序对象，写出窗口、菜单、状态、事件与完整 macOS 体验。不是网页套壳，不是 JSON 玩具——是货真价实的原生应用。</p>
+        <p class="hero-lead"><strong>言序</strong>是一门以中文表达程序结构的面向对象语言；<strong>言麦</strong>让它写出窗口、菜单、状态、事件与完整 macOS 体验。不是网页套壳，是货真价实的原生应用。</p>
         <div class="hero-actions">
           <a class="button primary" href="#start">立即开始 <span>↗</span></a>
           <a class="button ghost" href="https://github.com/yanxulang/yanxu-yanmai" target="_blank" rel="noreferrer">查看源码</a>
         </div>
         <div class="hero-proof" aria-label="产品特性">
-          <span><i>✓</i> 100% 原生 SwiftUI</span><span><i>✓</i> 双向状态与事件</span><span><i>✓</i> macOS 13+</span>
+          <span><i>✓</i> 言序面向对象</span><span><i>✓</i> 原生 SwiftUI</span><span><i>✓</i> 双向状态与事件</span>
         </div>
       </div>
 
       <div class="hero-visual reveal" style="--delay:.12s">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="mac-window tilt" data-tilt>
-          <div class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><span>言麦工作台</span><div class="toolbar-icons"><i></i><i></i></div></div>
-          <div class="app-shell">
-            <aside>
-              <div class="side-title">工作空间</div>
-              <button class="active"><span class="side-icon purple">⌁</span>概览</button>
-              <button><span class="side-icon cyan">◫</span>项目</button>
-              <button><span class="side-icon pink">✦</span>自动化</button>
-              <div class="side-title second">收藏</div>
-              <button><span class="dot green"></span>言麦 1.0</button>
-              <button><span class="dot orange"></span>文档站</button>
-            </aside>
-            <div class="app-main">
-              <div class="app-heading"><div><small>早上好</small><h3>让灵感原生发生。</h3></div><button>＋ 新建</button></div>
-              <div class="metric-grid">
-                <div class="metric purple"><span>活跃项目</span><b>12</b><i>+24%</i><div class="spark"><u></u><u></u><u></u><u></u><u></u></div></div>
-                <div class="metric blue"><span>今日事件</span><b>2,408</b><i>实时</i><div class="rings"><u></u><u></u></div></div>
-              </div>
-              <div class="activity"><div class="activity-head"><b>最近活动</b><span>全部 →</span></div><div class="row"><i class="file violet">Y</i><div><b>桌面应用.yx</b><small>刚刚更新</small></div><span class="badge">运行中</span></div><div class="row"><i class="file aqua">M</i><div><b>菜单栏工具.yx</b><small>12 分钟前</small></div><span>•••</span></div></div>
-            </div>
-          </div>
+        <figure class="hero-product">
+          <img src="assets/showcase.png" alt="由言序和言麦真实运行的原生展示应用">
+          <figcaption><i></i>真实运行 · 言序与言麦共同驱动</figcaption>
+        </figure>
+        <div class="hero-code-peek" aria-label="生成首屏窗口的言序代码片段">
+          <div><i></i><i></i><i></i><span>言麦展示台.yx</span></div>
+          <code><b>定</b> 主界面 <b>为</b> 界面.垂直（【<br>&nbsp;&nbsp;&nbsp;&nbsp;主标题，语言介绍，界面介绍，能力一览<br>】）.内边距（28）；<br><b>定</b> 主窗口 <b>为</b> 界面.窗口（<em>「言序与言麦」</em>，主界面）；</code>
         </div>
-        <div class="floating-card event-card"><span>事件已回传</span><b><i></i> project.refresh</b></div>
-        <div class="floating-card native-card"><span class="swift-bird">◆</span><div><b>Native</b><small>SwiftUI + AppKit</small></div></div>
       </div>
     </section>
 
@@ -88,7 +71,7 @@
       <p class="eyebrow">NO HALF MEASURES</p>
       <h2>别再把“能画出来”<br>误认为<span>能做应用。</span></h2>
       <p>言麦让点击回到言序，让状态驱动 SwiftUI，让窗口、菜单栏、多文档与系统服务真正参与业务。描述只是开始，闭环才是框架。</p>
-      <div class="stat-line"><div><b>15</b><span>原生宿主回归测试</span></div><div><b>3</b><span>稳定协议版本</span></div><div><b>0</b><span>WebView 与 JavaScript 桥</span></div><div><b>∞</b><span>可以实现的麦金塔创意</span></div></div>
+      <div class="stat-line"><div><b>16</b><span>原生宿主回归测试</span></div><div><b>3</b><span>稳定协议版本</span></div><div><b>0</b><span>WebView 与 JavaScript 桥</span></div><div><b>∞</b><span>可以实现的麦金塔创意</span></div></div>
     </section>
 
     <section class="power section" id="power">
@@ -96,11 +79,11 @@
       <div class="bento">
         <article class="bento-card large purple-card reveal">
           <div class="card-copy"><span class="card-icon">⌘</span><h3>完整应用，不止一扇窗口</h3><p>多窗口、设置、菜单、工具栏、快捷键、恢复标识与激活策略，构成真正的桌面应用骨架。</p></div>
-          <div class="mini-windows"><div class="mini back"><i></i><i></i><i></i></div><div class="mini front"><div class="mini-bar"><i></i><i></i><i></i></div><aside></aside><main><b></b><span></span><span></span></main></div></div>
+          <figure class="card-real-shot"><img src="assets/workbench.png" alt="言麦项目工作台真实截图"><figcaption>真实运行 · 项目工作台</figcaption></figure>
         </article>
         <article class="bento-card reveal" style="--delay:.08s"><span class="card-icon cyan-icon">↔</span><h3>事件真的会回来</h3><p>持久 ABI v2 回调、类型化载荷和 owner-thread pump，把每次点击可靠送回言序。</p><div class="event-flow"><code>button.tap</code><i>→</i><code class="hot">应用.当事件</code></div></article>
         <article class="bento-card reveal" style="--delay:.12s"><span class="card-icon pink-icon">◉</span><h3>状态，自然流动</h3><p>Binding 在原生输入前回写，revision patch 增量更新，不必重画整个对象树。</p><div class="toggle-demo"><span>自动同步</span><button aria-label="演示开关" class="demo-toggle"><i></i></button></div></article>
-        <article class="bento-card wide reveal"><div><span class="card-icon green-icon">⌁</span><h3>菜单栏，是一等公民</h3><p>一个 SF Symbol，一块原生 Popover，里面放下表单、滚动、Binding、按钮和整个产品。</p></div><div class="menubar-demo"><div class="menu-top"><span>⌁</span><i>•••</i></div><div class="popover"><b>服务在线</b><small>上次同步 · 刚刚</small><div><span>自动刷新</span><u><i></i></u></div><button>立即同步</button></div></div></article>
+        <article class="bento-card wide reveal"><div><span class="card-icon green-icon">⌁</span><h3>菜单栏，是一等公民</h3><p>一个 SF Symbol，一块原生 Popover，里面放下表单、滚动、Binding、按钮和整个产品。</p></div><figure class="menu-real-shot"><img src="assets/menubar.png" alt="言麦菜单栏应用真实截图"><figcaption>NSStatusItem + NSPopover</figcaption></figure></article>
         <article class="bento-card reveal"><span class="card-icon orange-icon">◇</span><h3>面向对象，而非属性袋</h3><p>视图、状态、动作、请求和会话各守边界。JSON 被关在传输层里，不污染应用代码。</p><div class="oop-stack"><span>麦金塔应用</span><span>麦金塔窗口</span><span>麦金塔视图</span></div></article>
       </div>
     </section>
@@ -109,18 +92,15 @@
       <div class="section-head reveal"><div><p class="eyebrow">READ IT OUT LOUD</p><h2>代码像设计稿一样清楚。</h2></div><p>对象负责语义，链式方法负责组合。读一遍，就知道应用长什么样、会做什么。</p></div>
       <div class="code-stage reveal">
         <div class="code-tabs" role="tablist" aria-label="代码示例">
-          <button role="tab" aria-selected="true" data-code="window">窗口应用</button>
-          <button role="tab" aria-selected="false" data-code="menubar">菜单栏</button>
-          <button role="tab" aria-selected="false" data-code="state">状态闭环</button>
+          <button role="tab" aria-selected="true" data-code="showcase">言麦展示台</button>
+          <button role="tab" aria-selected="false" data-code="workbench">项目工作台</button>
+          <button role="tab" aria-selected="false" data-code="menubar">菜单栏工具</button>
         </div>
         <div class="code-body">
-          <div class="code-meta"><span><i></i> main.yx</span><button class="copy-code" aria-label="复制代码">复制</button></div>
+          <div class="code-meta"><span><i></i> <b id="code-filename">示例 · 言麦展示台.yx</b></span><button class="copy-code" aria-label="复制代码">复制</button></div>
           <pre><code id="code-output"></code></pre>
         </div>
-        <div class="code-result">
-          <div class="result-title"><span><i></i><i></i><i></i></span>灵感</div>
-          <div class="result-content"><div class="result-symbol">麦</div><h3>欢迎来到言麦</h3><p>言序正在驱动这扇原生窗口。</p><button>开始创造</button><small><i></i> ABI v2 已连接</small></div>
-        </div>
+        <figure class="code-result real-result"><img id="code-preview" src="assets/showcase.png" alt="言序与言麦展示台真实 SwiftUI 截图"><figcaption><i></i><span id="code-caption">言麦展示台 · 真实 SwiftUI 输出</span></figcaption></figure>
       </div>
     </section>
 
@@ -145,15 +125,15 @@
     </section>
 
     <section class="compat section reveal">
-      <div class="compat-glow"></div><span class="shield">✓</span><div><p class="eyebrow">1.0 WITHOUT THE DRAMA</p><h2>大胆改名，谨慎破坏。</h2><p>0.8.8 的公共 API、事件载荷和 `dev.yanxu.mac-ui.v1/v2` 协议全部保留。旧仓库继续工作，新项目获得更清楚的领域入口。升级应该让代码更好，而不是让周末消失。</p></div><a class="button ghost" href="https://github.com/yanxulang/yanxu-yanmai/blob/main/MIGRATION.md">迁移指南</a>
+      <div class="compat-glow"></div><span class="shield">✓</span><div><p class="eyebrow">COMPATIBILITY WITHOUT THE DRAMA</p><h2>大胆演进，谨慎破坏。</h2><p>既有公共 API、事件载荷和 `dev.yanxu.mac-ui.v1/v2` 协议继续保留。新项目获得更清楚的领域入口，已有项目也能按自己的节奏迁移。</p></div><a class="button ghost" href="https://github.com/yanxulang/yanxu-yanmai/blob/main/MIGRATION.md">迁移指南</a>
     </section>
 
     <section class="start section" id="start">
-      <div class="start-inner reveal"><div class="start-logo">Y</div><p class="eyebrow">YOUR MAC APP STARTS HERE</p><h2>下一款惊艳的 Mac 应用，<br><span>可以用言序写。</span></h2><p>安装言麦 1.0，把想法交给对象，把质感交给 SwiftUI。</p><div class="install"><code>yanbao add yanmai --package yanxu-yanmai --git https://github.com/yanxulang/yanxu-yanmai.git --rev v1.0.0</code><button class="copy-install" aria-label="复制安装命令">复制</button></div><div class="hero-actions centered"><a class="button primary" href="https://github.com/yanxulang/yanxu-yanmai">在 GitHub 开始 <span>↗</span></a><a class="button ghost" href="https://github.com/yanxulang/yanxu-yanmai/blob/main/docs/getting-started.md">阅读文档</a></div></div>
+      <div class="start-inner reveal"><p class="eyebrow">YOUR MAC APP STARTS HERE</p><h2>下一款惊艳的 Mac 应用，<br><span>可以用言序写。</span></h2><p>安装言麦，把想法交给对象，把质感交给 SwiftUI。</p><div class="install"><code>yanbao add yanmai</code><button class="copy-install" aria-label="复制安装命令">复制</button></div><div class="hero-actions centered"><a class="button primary" href="https://github.com/yanxulang/yanxu-yanmai">在 GitHub 开始 <span>↗</span></a><a class="button ghost" href="docs.html">阅读文档</a></div></div>
     </section>
   </main>
 
-  <footer><div class="footer-brand"><span class="brand-mark"><b>Y</b></span><div><b>言麦 Yanmai</b><small>用言序，写出真正的 macOS 应用。</small></div></div><div class="footer-links"><a href="https://github.com/yanxulang/yanxu-yanmai">GitHub</a><a href="https://github.com/yanxulang/yanxu-yanmai/releases">Release</a><a href="https://github.com/yanxulang/yanxu-yanmai/blob/main/LICENSE">MIT License</a></div><p>© 2026 言序团队 · Built for the Mac.</p></footer>
+  <footer><div class="footer-brand"><div><b>言麦 Yanmai</b><small>用言序，写出真正的 macOS 应用。</small></div></div><div class="footer-links"><a href="docs.html">文档</a><a href="https://github.com/yanxulang/yanxu-yanmai">GitHub</a><a href="https://github.com/yanxulang/yanxu-yanmai/releases">Release</a><a href="https://github.com/yanxulang/yanxu-yanmai/blob/main/LICENSE">MIT License</a></div><p>© 2026 言序团队 · Built for the Mac.</p></footer>
   <div class="toast" role="status" aria-live="polite">已复制到剪贴板</div>
   <script src="app.js"></script>
 </body>

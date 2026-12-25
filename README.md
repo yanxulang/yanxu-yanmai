@@ -12,7 +12,7 @@
 - 官网：[yanmai.yanxu.dev](https://yanmai.yanxu.dev)
 - 在线文档：[yanmai.yanxu.dev/docs.html](https://yanmai.yanxu.dev/docs.html)
 - 稳定版本：[查看 Releases](https://github.com/yanxulang/yanxu-yanmai/releases)
-- 运行环境：macOS 13+、Apple Silicon、言序 1.1.14+
+- 运行环境：macOS 13+、Apple Silicon、言序 1.2.1+
 
 ## 为什么是言麦
 

@@ -1,7 +1,7 @@
 lock_version = 2
-manifest_checksum = "fa09588635150edd40814712fb40e2588c2e94515e885a8ceb537f16cda75996"
+manifest_checksum = "0e05c8d77b66fcd7e866debfbe2d3a0d44ce3176bb934e58d0edfa02eb186961"
 target = "aarch64-apple-darwin"
-generator = "1.1.17"
+generator = "1.2.1"
 package = []
 
 [root_dependencies]

@@ -36,8 +36,8 @@ ABI = 2
 
 [原生.macos.aarch64]
 文件 = "native/aarch64-apple-darwin/libYanmaiHost.dylib"
-校验和 = "a8ff5499a02362f4a6c0ccf8aa4a34c3bbb9bf40e3cf6825732734d2db96ef8e"
-大小 = 1102952
+校验和 = "a36a5d53be2433d0669c193de31ae4e5498fa9ecf514d5fe77d888f826511cac"
+大小 = 1139328
 
 [资源]
 目录 = ["native/aarch64-apple-darwin"]

@@ -50,52 +50,23 @@ jobs:
       - name: 运行 Swift 宿主单元测试
         shell: bash
         run: swift test --package-path native --scratch-path "$RUNNER_TEMP/swift-build"
-      - name: 构建无 LC_RPATH 的 Apple Silicon 原生宿主制品并校验符号
+      - name: 核对已提交的 Apple Silicon 原生宿主制品（零 LC_RPATH、签名、摘要与 ABI v2 导出）
         shell: bash
         run: |
           set -euo pipefail
-          swift build --package-path native -c release --product YanxuMacUIHost \
-            --scratch-path "$RUNNER_TEMP/swift-release"
-          built="$RUNNER_TEMP/swift-release/release/libYanxuMacUIHost.dylib"
-          test -s "$built"
-          out_dir="$RUNNER_TEMP/yanmai-dist"
-          mkdir -p "$out_dir"
-          out="$out_dir/libYanmaiHost.dylib"
-          cp "$built" "$out"
-          chmod 755 "$out"
-          install_name_tool -id "@rpath/libYanmaiHost.dylib" "$out"
-          for rp in $(otool -l "$out" | awk '/cmd LC_RPATH/{f=1; next} f && /path /{print $2; f=0}'); do
-            install_name_tool -delete_rpath "$rp" "$out"
-          done
-          codesign --force --sign - --identifier dev.yanxu.yanmai.native --timestamp=none "$out"
-          otool -L "$out"
-          if otool -l "$out" | grep -q 'cmd LC_RPATH'; then
+          dylib="native/aarch64-apple-darwin/libYanmaiHost.dylib"
+          test -s "$dylib"
+          if otool -l "$dylib" | grep -q 'cmd LC_RPATH'; then
             echo "错误：制品仍包含 LC_RPATH" >&2
             exit 1
           fi
-          nm -gU "$out" | grep -F yanxu_native_module_v2
-          codesign --verify --verbose=4 "$out"
-          cp "$out" native/aarch64-apple-darwin/libYanmaiHost.dylib
-          size="$(wc -c < "$out" | tr -d ' ')"
-          checksum="$(shasum -a 256 "$out" | awk '{print $1}')"
-          python3 - "$checksum" "$size" <<'PY'
-          import re, sys
-          from pathlib import Path
-          checksum, size = sys.argv[1], sys.argv[2]
-          p = Path("言序.toml")
-          t = p.read_text(encoding="utf-8")
-          t = re.sub(r'校验和 = "[0-9a-f]+"', f'校验和 = "{checksum}"', t, count=1)
-          t = re.sub(r'大小 = \d+', f'大小 = {size}', t, count=1)
-          p.write_text(t, encoding="utf-8")
-          PY
-          echo "Built clean libYanmaiHost.dylib: size=$size sha256=$checksum"
-      - name: 上传无 LC_RPATH 的原生宿主制品
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: yanmai-macos-arm64-dylib
-          path: ${{ runner.temp }}/yanmai-dist/libYanmaiHost.dylib
-          if-no-files-found: error
-          retention-days: 7
+          otool -L "$dylib"
+          codesign --verify --verbose=4 "$dylib"
+          nm -gU "$dylib" | grep -F yanxu_native_module_v2
+          size="$(wc -c < "$dylib" | tr -d ' ')"
+          checksum="$(shasum -a 256 "$dylib" | awk '{print $1}')"
+          grep -Fxq "大小 = $size" 言序.toml
+          grep -Fxq "校验和 = \"$checksum\"" 言序.toml
       - name: 下载官方言序 1.5.0（aarch64-apple-darwin）并执行真实原生冒烟
         shell: bash
         run: |

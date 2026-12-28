@@ -14,33 +14,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  linux-lts:
-    name: 言序 1.5.0 LTS · 检查、测试与构建
+  linux:
+    name: 言序 2.0.0 · 检查、测试与构建
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - name: 下载官方言序 1.5.0 发行包
+      - name: 下载官方言序 2.0.0 发行包
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/yanxu-1.5.0"
-          curl -fsSL "https://github.com/yanxulang/yanxu/releases/download/v1.5.0/yanxu-x86_64-unknown-linux-gnu.tar.gz" \
+          mkdir -p "$RUNNER_TEMP/yanxu-2.0.0"
+          curl -fsSL "https://github.com/yanxulang/yanxu/releases/download/v2.0.0/yanxu-x86_64-unknown-linux-gnu.tar.gz" \
             -o "$RUNNER_TEMP/yanxu.tar.gz"
-          tar -xzf "$RUNNER_TEMP/yanxu.tar.gz" -C "$RUNNER_TEMP/yanxu-1.5.0"
-          "$RUNNER_TEMP/yanxu-1.5.0/yanxu" --version
+          tar -xzf "$RUNNER_TEMP/yanxu.tar.gz" -C "$RUNNER_TEMP/yanxu-2.0.0"
+          "$RUNNER_TEMP/yanxu-2.0.0/yanxu" --version
       - name: 静态检查、测试与 Release YXB 构建
         shell: bash
         run: |
           set -euo pipefail
-          yanxu="$RUNNER_TEMP/yanxu-1.5.0/yanxu"
+          yanxu="$RUNNER_TEMP/yanxu-2.0.0/yanxu"
           find src tests examples -type f -name '*.yx' | sort | while IFS= read -r file; do
             "$yanxu" 查 "$file"
           done
-          "$yanxu" 试 tests --并发 1 --json > "$RUNNER_TEMP/tests-1.5.json"
+          "$yanxu" 试 tests --并发 1 --json > "$RUNNER_TEMP/tests-2.0.json"
           jq -e '.summary.total == 3 and .summary.passed == 3 and .summary.failed == 0 and .summary.timedOut == 0' \
-            "$RUNNER_TEMP/tests-1.5.json"
-          "$yanxu" 编 . --release -o "$RUNNER_TEMP/yanxu-yanmai-1.5.yxb"
-          test -s "$RUNNER_TEMP/yanxu-yanmai-1.5.yxb"
+            "$RUNNER_TEMP/tests-2.0.json"
+          "$yanxu" 编 . --release -o "$RUNNER_TEMP/yanxu-yanmai-2.0.yxb"
+          test -s "$RUNNER_TEMP/yanxu-yanmai-2.0.yxb"
 
   macos-native:
     name: macOS ARM64 · Swift 宿主与 ABI v2 冒烟
@@ -67,15 +67,15 @@ jobs:
           checksum="$(shasum -a 256 "$dylib" | awk '{print $1}')"
           grep -Fxq "大小 = $size" 言序.toml
           grep -Fxq "校验和 = \"$checksum\"" 言序.toml
-      - name: 下载官方言序 1.5.0（aarch64-apple-darwin）并执行真实原生冒烟
+      - name: 下载官方言序 2.0.0（aarch64-apple-darwin）并执行真实原生冒烟
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/yanxu-1.5.0"
-          curl -fsSL "https://github.com/yanxulang/yanxu/releases/download/v1.5.0/yanxu-aarch64-apple-darwin.tar.gz" \
+          mkdir -p "$RUNNER_TEMP/yanxu-2.0.0"
+          curl -fsSL "https://github.com/yanxulang/yanxu/releases/download/v2.0.0/yanxu-aarch64-apple-darwin.tar.gz" \
             -o "$RUNNER_TEMP/yanxu.tar.gz"
-          tar -xzf "$RUNNER_TEMP/yanxu.tar.gz" -C "$RUNNER_TEMP/yanxu-1.5.0"
-          yanxu="$RUNNER_TEMP/yanxu-1.5.0/yanxu"
+          tar -xzf "$RUNNER_TEMP/yanxu.tar.gz" -C "$RUNNER_TEMP/yanxu-2.0.0"
+          yanxu="$RUNNER_TEMP/yanxu-2.0.0/yanxu"
           "$yanxu" --version
           "$yanxu" 试 tests --并发 1
           "$yanxu" 包 更新 integration/native-smoke
@@ -83,32 +83,6 @@ jobs:
           output="$("$yanxu" 字节 integration/native-smoke/main.yx)"
           printf '%s\n' "$output"
           printf '%s\n' "$output" | grep -Fxq 'yanmai-native-smoke: ok'
-
-  v2-compat:
-    name: 言序 2.0 · 严格类型与双兼容联调
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          repository: YanXuLang/yanxu
-          path: .yanxu/toolchain-v2
-          ref: main
-      - name: 构建言序 2.0 主线并验证双兼容
-        shell: bash
-        run: |
-          set -euo pipefail
-          cargo build --manifest-path .yanxu/toolchain-v2/Cargo.toml --locked --release --bin yanxu
-          yanxu="$GITHUB_WORKSPACE/.yanxu/toolchain-v2/target/release/yanxu"
-          "$yanxu" --version
-          find src tests examples -type f -name '*.yx' | sort | while IFS= read -r file; do
-            "$yanxu" 查 "$file"
-          done
-          "$yanxu" 试 tests --并发 1 --json > "$RUNNER_TEMP/tests-2.0.json"
-          jq -e '.summary.total == 3 and .summary.passed == 3 and .summary.failed == 0 and .summary.timedOut == 0' \
-            "$RUNNER_TEMP/tests-2.0.json"
-          "$yanxu" 编 . --release -o "$RUNNER_TEMP/yanxu-yanmai-2.0.yxb"
-          test -s "$RUNNER_TEMP/yanxu-yanmai-2.0.yxb"
 
   metadata:
     name: 新增元数据门禁

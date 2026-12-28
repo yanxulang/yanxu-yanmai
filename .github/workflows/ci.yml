@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: 运行 Swift 宿主单元测试
         shell: bash
-        run: swift test --package-path native
+        run: swift test --package-path native --scratch-path "$RUNNER_TEMP/swift-build"
       - name: 核对预构建原生宿主制品摘要与 ABI v2 导出
         shell: bash
         run: |
